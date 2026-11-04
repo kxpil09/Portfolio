@@ -7,13 +7,25 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: "Hyderabad, India",
     period: "Oct 2024 — Present",
     summary:
-      "Infor builds industry-focused cloud solutions. I contribute to enterprise payroll and HCM enhancements within an Agile, secure-SDLC team.",
+      "Infinium Self Service for HCM (SHCM) — enterprise payroll and HCM platform.",
     bullets: [
-      "Delivered payroll and workflow enhancements in a Java/JSP HCM platform, enabling Canadian Federal and Provincial tax processing and improving transaction access for 1,000+ enterprise users.",
-      "Engineered secure conditional deep-linking with role-based authorization and transaction-state validation, eliminating unauthorized-access scenarios found during UAT.",
-      "Integrated application logic with IBM i-backed payroll systems using SQL validations across 10+ payroll fields (Federal, Provincial, Quebec) with zero post-release data issues.",
-      "Resolved 50+ OWASP-aligned security findings from HCL AppScan and contributed to CI/CD pipelines via SBOM generation and API-based validation reporting.",
-      "Supported enterprise QA cycles through defect triage, regression testing, root-cause analysis, and Python-based validation scripts.",
+      "Upgraded SHCM from Java 8 to Java 17 and moved it from traditional WebSphere to Open Liberty.",
+      "Replaced Ant with Maven and built GitLab CI/CD from scratch to production on remote Windows Servers.",
+      "Tuned REST and GraphQL APIs backed by IBM i and PostgreSQL, cutting data retrieval time by ~25% for 150+ clients.",
+      "Implemented transaction-scoped deep links for approval emails with encrypted request tokens and SHA hashing across 5+ workflow modules.",
+      "Resolved 250+ OWASP vulnerabilities flagged by HCL AppScan; generated SBOMs and wrote Python scripts to validate APIs in CI/CD.",
+      "Primary code reviewer for the team; ran 200+ functional and regression tests in GitLab workflows.",
+    ],
+  },
+  {
+    company: "BuzzClan",
+    role: "Associate IT Trainee",
+    location: "Mohali, India",
+    period: "Mar 2024 — Jul 2024",
+    summary: "Internal HR and optimization AI tools (proof of concept).",
+    bullets: [
+      "Designed microservices with FastAPI REST endpoints and tuned PostgreSQL queries to lower latency by 20%.",
+      "Automated document field extraction with a Python pipeline calling an LLM API, cutting manual data entry by ~40%.",
     ],
   },
 ];
@@ -23,18 +35,23 @@ export const EDUCATION = {
   degree: "B.E. Computer Science and Engineering",
   period: "Aug 2020 — May 2024",
   location: "Mohali, Punjab",
-  cgpa: "8.18",
+  cgpa: "8.2",
 };
 
 export const CERTIFICATIONS = [
   {
-    name: "Prompt Engineering for Everyone",
-    issuer: "IBM Skills Network",
-    url: "https://courses.cognitiveclass.ai/certificates/1bf368f61d9d48c6916724bb7f0b5348",
+    name: "GitLab CI/CD: Pipelines, CI/CD and DevOps for Beginners",
+    issuer: "Udemy",
+    url: "",
+  },
+  {
+    name: "The AI Engineer Course: Complete AI Engineer Bootcamp",
+    issuer: "Udemy",
+    url: "",
   },
 ];
 
 export const ACHIEVEMENTS = [
-  { name: "Spot Award Q4 2025 — Infor, Hyderabad", date: "Dec 2025" },
+  { name: "Spot Award — Infor, Hyderabad", date: "Q4 2025, Q3 2026" },
   { name: "3rd Prize — SPECATHON National Hackathon", date: "Sep 2023" },
 ];

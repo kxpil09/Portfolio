@@ -5,12 +5,12 @@ export const SKILLS: SkillCategory[] = [
   {
     title: "Languages",
     icon: Code2,
-    skills: ["Python", "Java", "C++", "SQL"],
+    skills: ["Python", "Java", "C++", "TypeScript", "SQL"],
   },
   {
     title: "Backend",
     icon: Boxes,
-    skills: ["FastAPI", "REST APIs", "WebSocket", "PostgreSQL", "SQLite"],
+    skills: ["FastAPI", "Next.js", "REST APIs", "GraphQL", "SSE", "PostgreSQL", "SQLite", "Redis"],
   },
   {
     title: "AI",
@@ -27,6 +27,6 @@ export const SKILLS: SkillCategory[] = [
   {
     title: "Cloud & DevOps",
     icon: Cloud,
-    skills: ["Docker", "GCP", "Linux", "Git", "CI/CD", "DevSecOps"],
+    skills: ["Docker", "GCP", "AWS", "Cloudflare", "Git", "CI/CD", "OWASP"],
   },
 ];

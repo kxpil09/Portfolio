@@ -2,7 +2,7 @@ import { Reveal } from "@/components/shared/reveal";
 
 const STATS = [
   { value: "1,000+", label: "Enterprise users served" },
-  { value: "250+", label: "Stocks processed in real time" },
+  { value: "2,000", label: "Stocks processed in real time" },
   { value: "2", label: "Production systems shipped" },
   { value: "50+", label: "Security findings resolved" },
 ];

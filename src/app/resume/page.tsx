@@ -161,15 +161,12 @@ export default function ResumePage() {
                 <div>
                   <p className="text-sm font-medium">Certifications</p>
                   {CERTIFICATIONS.map((c) => (
-                    <a
+                    <p
                       key={c.name}
-                      href={c.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-1 block text-sm text-muted-foreground hover:text-primary"
+                      className="mt-1 text-sm text-muted-foreground"
                     >
                       {c.name} — {c.issuer}
-                    </a>
+                    </p>
                   ))}
                 </div>
                 <div>

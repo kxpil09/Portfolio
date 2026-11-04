@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 function WindowChrome({ label }: { label: string }) {
@@ -93,91 +94,35 @@ function TraderMock() {
 }
 
 /** Metric gauges + line graph mock for the monitoring platform. */
-function SystemLensMock() {
-  const metrics = [
-    { label: "CPU", value: 62, color: "stroke-primary" },
-    { label: "MEM", value: 78, color: "stroke-indigo-400" },
-    { label: "DISK", value: 41, color: "stroke-cyan-400" },
-  ];
-  return (
-    <div className="space-y-3 p-4">
-      <div className="grid grid-cols-3 gap-3">
-        {metrics.map((m) => {
-          const r = 16;
-          const circ = 2 * Math.PI * r;
-          return (
-            <div
-              key={m.label}
-              className="flex flex-col items-center rounded-lg border border-border/50 bg-background/40 p-2"
-            >
-              <svg viewBox="0 0 44 44" className="h-12 w-12 -rotate-90">
-                <circle
-                  cx="22"
-                  cy="22"
-                  r={r}
-                  className="stroke-border"
-                  strokeWidth="4"
-                  fill="none"
-                />
-                <circle
-                  cx="22"
-                  cy="22"
-                  r={r}
-                  className={m.color}
-                  strokeWidth="4"
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeDasharray={circ}
-                  strokeDashoffset={circ * (1 - m.value / 100)}
-                />
-              </svg>
-              <span className="mt-1 text-[10px] font-semibold text-foreground">
-                {m.value}%
-              </span>
-              <span className="text-[8px] text-muted-foreground">
-                {m.label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <div className="rounded-lg border border-border/50 bg-background/40 p-3">
-        <div className="mb-2 flex items-center justify-between">
-          <span className="text-[10px] font-medium text-foreground">
-            Throughput
-          </span>
-          <span className="flex items-center gap-1 text-[9px] text-green-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-            live
-          </span>
-        </div>
-        <svg viewBox="0 0 200 48" className="h-12 w-full" preserveAspectRatio="none">
-          <polyline
-            points="0,38 20,30 40,34 60,20 80,26 100,12 120,22 140,8 160,18 180,6 200,14"
-            fill="none"
-            className="stroke-primary"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <polygon
-            points="0,38 20,30 40,34 60,20 80,26 100,12 120,22 140,8 160,18 180,6 200,14 200,48 0,48"
-            className="fill-primary/10"
-          />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 const MOCKS: Record<
   string,
   { label: string; render: () => React.ReactNode }
 > = {
-  "ai-trader": { label: "ai-trader · live dashboard", render: () => <TraderMock /> },
+  thetradecartel: {
+    label: "thetradecartel.in · live dashboard",
+    render: () => <TraderMock />,
+  },
+};
+
+/** Real screenshots from the repos; take precedence over the CSS mocks. */
+const IMAGES: Record<string, { label: string; src: string; w: number; h: number }> = {
+  thetradecartel: {
+    label: "thetradecartel.in",
+    src: "/images/projects/thetradecartel-home.png",
+    w: 1440,
+    h: 900,
+  },
+  healthmeal: {
+    label: "healthmeal.vercel.app",
+    src: "/images/projects/healthmeal-01-fat-loss.png",
+    w: 1280,
+    h: 1000,
+  },
   systemlens: {
-    label: "systemlens · observability",
-    render: () => <SystemLensMock />,
+    label: "systemlens · grafana",
+    src: "/images/projects/systemlens-1.png",
+    w: 1407,
+    h: 789,
   },
 };
 
@@ -188,8 +133,9 @@ export function ProjectMockup({
   slug: string;
   className?: string;
 }) {
+  const img = IMAGES[slug];
   const mock = MOCKS[slug];
-  if (!mock) return null;
+  if (!img && !mock) return null;
 
   return (
     <div
@@ -198,8 +144,18 @@ export function ProjectMockup({
         className,
       )}
     >
-      <WindowChrome label={mock.label} />
-      {mock.render()}
+      <WindowChrome label={(img ?? mock)!.label} />
+      {img ? (
+        <Image
+          src={img.src}
+          alt={`${slug} screenshot`}
+          width={img.w}
+          height={img.h}
+          className="max-h-72 w-full object-cover object-top"
+        />
+      ) : (
+        mock!.render()
+      )}
     </div>
   );
 }

@@ -36,7 +36,7 @@ export function Contact() {
           <SectionHeading
             eyebrow="Contact"
             title="Let's build something"
-            description="Open to backend, AI, and full-stack engineering roles. The fastest way to reach me is email."
+            description="Questions about a project, or want to compare notes on backend and AI systems? The fastest way to reach me is email."
           />
         </Reveal>
 

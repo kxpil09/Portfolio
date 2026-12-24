@@ -4,13 +4,13 @@ export const SITE = {
   role: "Software Engineer",
   title: "Kapil Kukreja — Software Engineer",
   description:
-    "Software Engineer building scalable backends, AI-powered applications, and cloud-native software. Associate Software Engineer at Infor. Open to backend, AI & full-stack roles.",
+    "Software Engineer building scalable backends, AI-powered applications, and cloud-native software. Associate Software Engineer at Infor. Backend, AI agents and full-stack.",
   url: "https://kapilkukreja.vercel.app",
   locale: "en_US",
   location: "Hyderabad, India",
   email: "kapil.kukreja07@gmail.com",
   phone: "+91 70422 73798",
-  resumePath: "/resume/Kukreja_Kapil_Resume_Dec.pdf",
+  resumePath: "/resume/Kapil_Kukreja_Resume.pdf",
   ogImage: "/api/og",
 } as const;
 

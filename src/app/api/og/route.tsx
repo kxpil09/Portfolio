@@ -39,7 +39,7 @@ export function GET() {
             background: "#3b82f6",
           }}
         />
-        Open to backend, ML &amp; full-stack roles
+        Backend, AI agents &amp; full-stack
       </div>
       <div
         style={{

@@ -48,7 +48,7 @@ Each project shows a CSS/SVG dashboard mockup defined in `src/features/projects/
 
 ### Resume
 
-The resume PDF is served from `public/resume/Kapil-Kukreja-Resume.pdf`. Replace that file to update it (path is configured in `site.ts`).
+The resume PDF is served from `public/resume/Kapil_Kukreja_Resume.pdf`. Replace that file to update it (path is configured in `site.ts`).
 
 ### Images
 

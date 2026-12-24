@@ -10,7 +10,7 @@ export const SITE = {
   location: "Hyderabad, India",
   email: "kapil.kukreja07@gmail.com",
   phone: "+91 70422 73798",
-  resumePath: "/resume/Kukreja_Kapil_Resume_Oct.pdf",
+  resumePath: "/resume/Kukreja_Kapil_Resume_Dec.pdf",
   ogImage: "/api/og",
 } as const;
 

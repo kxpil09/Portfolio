@@ -37,8 +37,8 @@ export function About() {
                 {current?.company}
               </span>
               , where I build enterprise payroll and HCM features inside a
-              secure, Agile SDLC — shipping work that reaches 1,000+ enterprise
-              users with zero post-release data issues.
+              secure, Agile SDLC — shipping work used by 150+ enterprise
+              clients, from Java 17 upgrades to AI agents on MCP.
             </p>
             <p>
               Outside of work, I design and build production-grade systems —

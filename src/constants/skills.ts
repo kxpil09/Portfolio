@@ -10,7 +10,7 @@ export const SKILLS: SkillCategory[] = [
   {
     title: "Backend",
     icon: Boxes,
-    skills: ["FastAPI", "Next.js", "REST APIs", "GraphQL", "SSE", "PostgreSQL", "SQLite", "Redis"],
+    skills: ["FastAPI", "Next.js", "REST APIs", "GraphQL", "SSE", "PostgreSQL", "SQLite", "Redis", "Celery"],
   },
   {
     title: "AI",
@@ -21,7 +21,9 @@ export const SKILLS: SkillCategory[] = [
       "RAG",
       "MCP",
       "Prompt Engineering",
-      "AI Integration",
+      "LLM Tool Calling",
+      "Model Evaluation",
+      "ONNX",
     ],
   },
   {

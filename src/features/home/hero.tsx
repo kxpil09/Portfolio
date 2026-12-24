@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  CandlestickChart,
   Download,
   Github,
   Linkedin,
@@ -17,8 +16,7 @@ import { SITE, SOCIALS } from "@/constants/site";
 const FOCUS = ["Backend", "AI", "Full-Stack"];
 
 const INTERESTS = [
-  { label: "Day Trading", icon: CandlestickChart },
-  { label: "Long-term investing", icon: TrendingUp },
+  { label: "Markets & investing", icon: TrendingUp },
 ];
 
 export function Hero() {
@@ -75,7 +73,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
-            Open to backend, AI &amp; full-stack roles
+            Open to backend, AI &amp; forward deployed roles
           </div>
 
           <h1

@@ -1,4 +1,4 @@
-import { Activity, BrainCircuit, HeartPulse } from "lucide-react";
+import { Activity, BrainCircuit, HeartPulse, Radar } from "lucide-react";
 import { SOCIALS } from "@/constants/site";
 import type { Project } from "@/types";
 
@@ -8,27 +8,34 @@ export const PROJECTS: Project[] = [
     slug: "thetradecartel",
     name: "TheTradeCartel",
     icon: BrainCircuit,
-    tagline: "Algorithmic Trading Platform",
+    tagline: "Real-Time Market Analytics",
     summary:
-      "A full-stack algorithmic trading platform with a REST API and 34 server-rendered pages. Public visitors see published market snapshots and can never reach broker order execution.",
-    period: "Aug 2026",
+      "A production market-analytics SaaS with 2,300+ users: 100+ FastAPI endpoints, 40 Next.js pages and live prices for 3,500+ NSE stocks. It only reads published snapshots and can never reach broker order execution.",
+    period: "May 2026 — Present",
     featured: true,
-    stack: ["Next.js", "Tailwind CSS", "FastAPI", "SQLite", "Redis", "XGBoost", "PayU", "GCP", "Cloudflare"],
+    stack: ["Next.js", "Tailwind CSS", "FastAPI", "SQLite", "Redis", "ONNX", "XGBoost", "PayU", "GCP", "Cloudflare"],
     highlights: [
-      "2,000 NSE symbols via 3 collector lanes",
-      "4 Uvicorn workers on a 2-vCPU GCP VM",
-      "620-URL sitemap, heaviest page cut 73%",
-      "3-tier subscriptions, sha512-verified PayU",
+      "2,300+ registered users",
+      "10,000 concurrent SSE clients, 0 errors",
+      "Page reads p50 46 ms / p99 209 ms under load",
+      "794 of 794 requests served mid-deploy",
     ],
-    architecture: ["Collectors (300s/60s/15s)", "Redis Tick Bus", "FastAPI", "SSE", "Next.js", "Cloudflare"],
+    architecture: ["WebSocket Collectors", "Redis Tick Bus", "FastAPI", "SSE", "Next.js", "Cloudflare"],
     features: [
-      "Three collector lanes (300s, 60s, 15s) over 2,000 NSE symbols with live prices over SSE.",
-      "API scaled to 4 Uvicorn workers with a Redis tick bus and shared per-IP rate-limit counters.",
-      "3-tier subscription system with 6 usage caps and sha512-verified PayU checkout, covered by 40 pricing tests.",
+      "Binary WebSocket feeds for 3,500+ NSE stocks, streamed through Redis to browsers over SSE every 0.25s.",
+      "Self-hosted FinBERT news sentiment on ONNX Runtime: 80.6% blended with rules, against 78.0% for rules alone, on 186 hand-labelled headlines.",
+      "3-tier subscription system with 6 usage caps and SHA-512 verified PayU webhooks and an automatic payment reconciler.",
       "SEO layer: slug URLs with 308 redirects, JSON-LD, and a 620-URL sitemap (501 stock pages).",
-      "Weekly-retrained XGBoost gap model behind the BTST signal.",
+      "1,400+ pytest tests gate every deploy in GitHub Actions.",
     ],
     challenges: [
+      {
+        problem: "A traffic surge exhausted memory and froze the server.",
+        difficulty: "Every worker re-parsed 9 MB whole-market snapshots to serve one stock page.",
+        solution: "Read the single symbol inside SQLite, streamed large files and capped memory per service.",
+        tradeoff: "More queries against SQLite instead of one shared in-memory copy.",
+        outcome: "Stock page went from 1.8s / 50 MB to 0.27s / 4 MB.",
+      },
       {
         problem: "Rate limits were 4x weaker than intended once the API ran multiple workers.",
         difficulty: "Each Uvicorn worker kept its own in-memory counter.",
@@ -46,19 +53,20 @@ export const PROJECTS: Project[] = [
       {
         problem: "Deploys caused 60-90s of errors.",
         difficulty: "In-place builds served half-written assets.",
-        solution: "Staged builds and swapped them in atomically.",
+        solution: "Staged builds, then rolling reloads that replace one worker at a time.",
         tradeoff: "Needs disk space for two builds.",
-        outcome: "Per-deploy errors dropped to ~1-2s.",
+        outcome: "794 of 794 requests answered during a live deploy.",
       },
     ],
     performance: [
+      "10,000 concurrent SSE clients with 0 errors; page reads p50 46 ms, p99 209 ms.",
       "Heaviest page (/circuits) cut from 2,347 KB to 634 KB (73%).",
       "Cloudflare edge caching in front of the origin.",
     ],
     deployment: [
-      "GCP VM (2 vCPU) with 4 Uvicorn workers.",
+      "GCP VM (4 vCPU) behind a Cloudflare tunnel with no open inbound ports.",
       "Cloudflare edge caching.",
-      "Atomic staged build swaps.",
+      "CI-gated rolling reloads for the API and the web app.",
     ],
     roadmap: [
       "Containerize for reproducible deploys.",
@@ -73,12 +81,12 @@ export const PROJECTS: Project[] = [
     tagline: "Health-Based Food Recommendations",
     summary:
       "Health-aware meal recommendations on Swiggy's MCP stack. A universal HealthScore is re-scored per user against their conditions, allergies, budget and weekly macros, with the deterministic rule behind every claim.",
-    period: "May 2026",
+    period: "Jul 2026",
     featured: true,
     stack: ["Next.js 15", "TypeScript", "MCP", "OAuth 2.1 (PKCE)", "Tailwind CSS", "Vitest", "Vercel"],
     highlights: [
       "Live Swiggy MCP, restaurants within 6 km",
-      "127 unit + integration tests",
+      "128 unit + integration tests",
       "38 sequential API calls down to under 0.3s",
       "Deterministic rules engine, no model in scoring",
     ],
@@ -103,7 +111,7 @@ export const PROJECTS: Project[] = [
         difficulty: "An LLM in the scoring path could hallucinate a claim.",
         solution: "Pure-function rules engine over published nutrition data; unknown stays unknown.",
         tradeoff: "Less flexible than a model for free-text dish understanding.",
-        outcome: "Every claim maps to a rule; 127 tests lock the behaviour.",
+        outcome: "Every claim maps to a rule; 128 tests lock the behaviour.",
       },
     ],
     performance: ["5-minute per-user cache replaced 38 sequential calls per interaction."],
@@ -118,6 +126,42 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/kxpil09/HealthMeal-AI",
       demo: "https://healthmeal.vercel.app",
     },
+  },
+  {
+    slug: "sla-monitor",
+    name: "SLA Monitor",
+    icon: Radar,
+    tagline: "Uptime Monitoring",
+    summary:
+      "An uptime and latency monitor: Celery Beat checks every registered service every 2 minutes, stores the history in PostgreSQL and emails only when a service's state changes.",
+    period: "Feb 2026 — May 2026",
+    featured: true,
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "Docker", "React"],
+    highlights: [
+      "6-container Docker Compose stack",
+      "Checks every service each 2 minutes",
+      "Alerts on down, recovery and every 5th repeat failure",
+      "Alembic migrations and pytest suite",
+    ],
+    architecture: ["Celery Beat", "Redis", "Celery Worker", "PostgreSQL", "FastAPI", "React"],
+    features: [
+      "Scheduled health checks with a 5-second timeout and a logged failure reason.",
+      "Latency and status history for every check.",
+      "Alert recipients can be changed from the API without a redeploy.",
+    ],
+    challenges: [
+      {
+        problem: "Emailing on every failed check floods the inbox during an outage.",
+        difficulty: "Checks run every 2 minutes, so one long outage means dozens of failures.",
+        solution: "A per-service alert state in PostgreSQL that emails on state changes only.",
+        tradeoff: "A reminder arrives only on every 5th repeat failure.",
+        outcome: "One email when a service goes down and one when it recovers, plus spaced reminders.",
+      },
+    ],
+    performance: ["Checks run in a background worker, so they never block the API."],
+    deployment: ["Docker Compose: API, worker, beat, PostgreSQL, Redis and frontend."],
+    roadmap: ["Parallel checks per service.", "Public status page."],
+    links: { github: "https://github.com/kxpil09/SLA-Monitoring" },
   },
   {
     slug: "systemlens",

@@ -9,9 +9,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     summary:
       "Infinium Self Service for HCM (SHCM) — enterprise payroll and HCM platform.",
     bullets: [
-      "Upgraded SHCM from Java 8 to Java 17 and moved it from traditional WebSphere to Open Liberty.",
-      "Replaced Ant with Maven and built GitLab CI/CD from scratch to production on remote Windows Servers.",
+      "Built an agentic AI pipeline connecting the HCM codebase to an IBM i MCP server, giving LLM agents two-way read/write access to live business data within approval rules.",
+      "Migrated the product from Java 8 to 17, WebSphere to Open Liberty and Ant to Maven; built GitLab CI/CD from scratch, deploying to production Windows Servers.",
       "Tuned REST and GraphQL APIs backed by IBM i and PostgreSQL, cutting data retrieval time by ~25% for 150+ clients.",
+      "Integrated product data with Infor's Knowledge Hub and 2 internal AI agents for cross-product data and setup.",
       "Implemented transaction-scoped deep links for approval emails with encrypted request tokens and SHA hashing across 5+ workflow modules.",
       "Resolved 250+ OWASP vulnerabilities flagged by HCL AppScan; generated SBOMs and wrote Python scripts to validate APIs in CI/CD.",
       "Primary code reviewer for the team; ran 200+ functional and regression tests in GitLab workflows.",
@@ -24,7 +25,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: "Mar 2024 — Jul 2024",
     summary: "Internal HR and optimization AI tools (proof of concept).",
     bullets: [
-      "Designed microservices with FastAPI REST endpoints and tuned PostgreSQL queries to lower latency by 20%.",
+      "Built 12+ FastAPI REST endpoints for a proof of concept and tuned PostgreSQL queries to lower latency by 20%.",
       "Automated document field extraction with a Python pipeline calling an LLM API, cutting manual data entry by ~40%.",
     ],
   },

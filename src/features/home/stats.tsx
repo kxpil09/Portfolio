@@ -1,10 +1,10 @@
 import { Reveal } from "@/components/shared/reveal";
 
 const STATS = [
-  { value: "1,000+", label: "Enterprise users served" },
-  { value: "2,000", label: "Stocks processed in real time" },
-  { value: "2", label: "Production systems shipped" },
-  { value: "50+", label: "Security findings resolved" },
+  { value: "2,300+", label: "Users on TheTradeCartel" },
+  { value: "10,000", label: "Concurrent live streams load-tested" },
+  { value: "150+", label: "Enterprise clients served at Infor" },
+  { value: "250+", label: "OWASP vulnerabilities resolved" },
 ];
 
 export function Stats() {

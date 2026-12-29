@@ -145,7 +145,8 @@ export const PROJECTS: Project[] = [
     ],
     architecture: ["Celery Beat", "Redis", "Celery Worker", "PostgreSQL", "FastAPI", "React"],
     features: [
-      "Scheduled health checks with a 5-second timeout and a logged failure reason.",
+      "One Celery task per service, with a 5-second timeout, so a slow site never holds up the others.",
+      "Error responses (4xx and 5xx), timeouts and failed connections all count as down.",
       "Latency and status history for every check.",
       "Alert recipients can be changed from the API without a redeploy.",
     ],
@@ -160,7 +161,7 @@ export const PROJECTS: Project[] = [
     ],
     performance: ["Checks run in a background worker, so they never block the API."],
     deployment: ["Docker Compose: API, worker, beat, PostgreSQL, Redis and frontend."],
-    roadmap: ["Parallel checks per service.", "Public status page."],
+    roadmap: ["Expected status code per service.", "Public status page."],
     links: { github: "https://github.com/kxpil09/SLA-Monitoring" },
   },
   {

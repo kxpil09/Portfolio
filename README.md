@@ -37,7 +37,7 @@ public/             # images, resume PDF, icon
 
 All content lives in `src/constants/`:
 
-- **Personal info / links / Telegram** → `src/constants/site.ts`
+- **Personal info / links** → `src/constants/site.ts`
 - **Skills** → `src/constants/skills.ts`
 - **Experience / education** → `src/constants/experience.ts`
 - **Projects** → `src/constants/projects.ts`

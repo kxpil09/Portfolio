@@ -5,7 +5,6 @@ import {
   ExternalLink,
   Github,
   Rocket,
-  Send,
   Sparkles,
   Zap,
 } from "lucide-react";
@@ -96,18 +95,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <ExternalLink /> Live Demo
-              </Link>
-            </Button>
-          )}
-          {project.links.telegram && (
-            <Button variant="outline" asChild>
-              <Link
-                href={project.links.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Send /> Telegram
+                <ExternalLink /> {project.links.demoLabel ?? "Live Demo"}
               </Link>
             </Button>
           )}
@@ -116,7 +104,24 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <div className="relative mt-10 overflow-hidden rounded-2xl border border-border/60 bg-card/40 p-6 sm:p-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,hsl(var(--primary)/0.16),transparent_60%)]" />
-        <ProjectMockup slug={project.slug} className="relative mx-auto max-w-2xl" />
+        {project.links.video ? (
+          <video
+            controls
+            muted
+            playsInline
+            preload="none"
+            poster={project.links.poster}
+            aria-label={`${project.name} demo video, no sound`}
+            className="relative mx-auto aspect-[16/10] w-full max-w-4xl rounded-xl border border-border/60"
+          >
+            <source src={project.links.video} type="video/mp4" />
+          </video>
+        ) : (
+          <ProjectMockup
+            slug={project.slug}
+            className="relative mx-auto max-w-2xl"
+          />
+        )}
       </div>
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">

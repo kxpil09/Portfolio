@@ -5,7 +5,7 @@ import { PROJECTS } from "@/constants/projects";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const staticRoutes = ["", "/resume", "/signals"].map((path) => ({
+  const staticRoutes = ["", "/resume"].map((path) => ({
     url: `${SITE.url}${path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

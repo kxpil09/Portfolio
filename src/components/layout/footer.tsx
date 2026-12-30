@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, Send } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { SITE, SOCIALS } from "@/constants/site";
 
 const links = [
   { href: SOCIALS.github, label: "GitHub", icon: Github, external: true },
   { href: SOCIALS.linkedin, label: "LinkedIn", icon: Linkedin, external: true },
-  { href: SOCIALS.telegram, label: "Telegram", icon: Send, external: true },
   { href: SOCIALS.email, label: "Email", icon: Mail, external: false },
 ];
 

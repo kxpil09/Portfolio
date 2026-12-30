@@ -1,5 +1,4 @@
 import { Activity, BrainCircuit, HeartPulse, Radar } from "lucide-react";
-import { SOCIALS } from "@/constants/site";
 import type { Project } from "@/types";
 
 // Sorted by latest GitHub push (newest first). Private repos have no github link.
@@ -72,7 +71,12 @@ export const PROJECTS: Project[] = [
       "Containerize for reproducible deploys.",
       "Metrics dashboard for latency and model drift.",
     ],
-    links: { demo: "https://thetradecartel.in", telegram: SOCIALS.telegram },
+    links: {
+      demo: "https://thetradecartel.in",
+      demoLabel: "Website (members only)",
+      video: "/videos/thetradecartel-demo.mp4",
+      poster: "/images/projects/thetradecartel-demo.jpg",
+    },
   },
   {
     slug: "healthmeal",

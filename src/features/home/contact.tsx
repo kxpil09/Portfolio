@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Section, SectionHeading } from "@/components/shared/section";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
@@ -13,12 +13,6 @@ const CHANNELS = [
     value: "kapil-kukreja",
     href: SOCIALS.linkedin,
     icon: Linkedin,
-  },
-  {
-    label: "Telegram",
-    value: SOCIALS.telegramHandle,
-    href: SOCIALS.telegram,
-    icon: Send,
   },
   {
     label: "Phone",
@@ -55,7 +49,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CHANNELS.map(({ label, value, href, icon: Icon }, i) => (
             <Reveal key={label} delay={0.1 + i * 0.05}>
               <Link

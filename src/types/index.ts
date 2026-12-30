@@ -9,7 +9,10 @@ export interface SkillCategory {
 export interface ProjectLink {
   github?: string;
   demo?: string;
-  telegram?: string;
+  /** Button text for `demo` when it is not an open live demo. */
+  demoLabel?: string;
+  video?: string;
+  poster?: string;
 }
 
 export interface ProjectChallenge {

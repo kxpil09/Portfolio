@@ -18,15 +18,12 @@ export const SOCIALS = {
   github: "https://github.com/kxpil09",
   linkedin: "https://linkedin.com/in/kapil-kukreja",
   email: `mailto:${SITE.email}`,
-  telegram: "https://t.me/TheTradeCartel",
-  telegramHandle: "@TheTradeCartel",
 } as const;
 
 export const NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
   { label: "Projects", href: "/#projects" },
-  { label: "Signals", href: "/signals" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/#contact" },
 ] as const;

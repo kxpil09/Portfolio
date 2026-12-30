@@ -108,7 +108,7 @@ const MOCKS: Record<
 const IMAGES: Record<string, { label: string; src: string; w: number; h: number }> = {
   thetradecartel: {
     label: "thetradecartel.in",
-    src: "/images/projects/thetradecartel-home.png",
+    src: "/images/projects/thetradecartel-demo.jpg",
     w: 1440,
     h: 900,
   },

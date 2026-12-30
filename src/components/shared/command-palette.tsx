@@ -12,7 +12,6 @@ import {
   Linkedin,
   Mail,
   Moon,
-  Send,
   Sun,
   User,
 } from "lucide-react";
@@ -77,12 +76,6 @@ export function CommandPalette() {
                 Projects
               </Item>
               <Item
-                onSelect={() => run(() => router.push("/signals"))}
-                icon={Send}
-              >
-                Live Signals
-              </Item>
-              <Item
                 onSelect={() => run(() => router.push("/resume"))}
                 icon={FileText}
               >
@@ -102,12 +95,6 @@ export function CommandPalette() {
                 icon={Linkedin}
               >
                 LinkedIn
-              </Item>
-              <Item
-                onSelect={() => run(() => external(SOCIALS.telegram))}
-                icon={Send}
-              >
-                Telegram
               </Item>
               <Item
                 onSelect={() =>
